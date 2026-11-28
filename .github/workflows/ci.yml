@@ -19,6 +19,18 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run build
+      - name: GenVM schema compatibility
+        id: schema
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/schema.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: InvoiceMatch-verification-material
+          path: |
+            evidence/
+            package-lock.json
       - uses: actions/upload-artifact@v4
         with:
           name: InvoiceMatch-website

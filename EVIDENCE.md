@@ -10,7 +10,7 @@ No contract address, transaction success, validator vote, live website, real wal
 
 | Evidence | Status |
 | --- | --- |
-| Unit tests and build | Inspect the actual GitHub Actions run |
+| Unit tests and build | 45 tests and production build passed: [run 1](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131190418), commit e0fdf4277b3c591a5907a125d64fea00f32fa0a3 |
 | GenVM schema response | Pending |
 | Exact deployed source hash | Pending |
 | Deployment finalized under full consensus | Pending |
