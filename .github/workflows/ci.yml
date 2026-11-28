@@ -17,11 +17,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm install
+      - name: Capture generated dependency lock
+        run: node -e "console.log('INVOICEMATCH_LOCKFILE=' + JSON.stringify(require('./package-lock.json')))"
       - run: npm test
       - run: npm run build
       - name: GenVM schema compatibility
         id: schema
-        continue-on-error: true
         timeout-minutes: 3
         run: node scripts/schema.mjs
       - uses: actions/upload-artifact@v4

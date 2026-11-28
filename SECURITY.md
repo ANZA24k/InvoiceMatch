@@ -37,6 +37,6 @@ The Content Security Policy allows the deployed site and the Studionet RPC. The 
 - All submitted data is public; hashing does not provide confidentiality.
 - Network failures leave a review unresolved. They must never be presented as a successful reconciliation.
 - A malicious party can refuse to attest, challenge once or decline finalization. The contract does not impose deadlines on unsealed cases or recover reserved IDs.
-- This contract has not undergone an independent security audit or completed live GenVM/wallet verification.
+- This contract has passed live GenVM schema extraction but has not undergone an independent security audit or completed deployed runtime, validator-consensus or wallet verification.
 
 Report vulnerabilities privately to the repository owner. Never post real invoice data, wallet keys or authentication tokens in public issues.

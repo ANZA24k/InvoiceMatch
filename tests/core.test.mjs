@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {canonical,sha256,address,transactionState,paymentEligible,documentBytes,auditReceipt,txHash} from '../src/core.mjs';
+import {canonical,sha256,address,transactionState,paymentEligible,documentBytes,auditReceipt,txHash,formatMinor} from '../src/core.mjs';
 
 test('canonical JSON matches Python ASCII escaping and recursively sorts objects',()=>{
   assert.equal(canonical({z:'é',a:{z:1,a:'😀'}}),'{"a":{"a":"\\ud83d\\ude00","z":1},"z":"\\u00e9"}');
@@ -48,4 +48,13 @@ test('receipt detects tampering',async()=>{
 test('transaction hash validation',()=>{
   assert.equal(txHash('0x'+'a'.repeat(64)),'0x'+'a'.repeat(64));
   assert.throws(()=>txHash('javascript:alert(1)'));
+});
+
+test('undetermined decision stays tracked until final status',()=>{
+  assert.equal(transactionState({statusName:'UNDETERMINED'}).terminal,false);
+});
+test('invoice display respects currency minor-unit precision',()=>{
+  assert.equal(formatMinor(1234,'USD','en-US'),'$12.34');
+  assert.equal(formatMinor(1234,'JPY','en-US'),'¥1,234');
+  assert.match(formatMinor(1234,'KWD','en-US'),/1\.234/);
 });

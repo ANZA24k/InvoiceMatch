@@ -1,0 +1,11 @@
+{
+  "retrieved_at": "2026-11-28T09:37:03Z",
+  "rpc": "https://studio.genlayer.com/api",
+  "method": "gen_getContractSchemaForCode",
+  "source_commit": "03c3dee5cf8943f105dafc5e2bbcf46c458c008d",
+  "source_path": "contracts/invoice_match.py",
+  "ci_run": "https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131278711",
+  "schema_compatibility": true,
+  "deployment_verified": false,
+  "consensus_verified": false
+}

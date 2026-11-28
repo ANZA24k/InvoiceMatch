@@ -28,7 +28,7 @@ export function transactionState(tx) {
   const failureEvidence = (tx?.result_name && tx.result_name !== 'SUCCESS') ||
     (tx?.txExecutionResultName && tx.txExecutionResultName !== 'FINISHED_WITH_RETURN');
   const finalized = name === 'FINALIZED';
-  const terminal = finalized || ['CANCELED','CANCELLED','UNDETERMINED'].includes(name);
+  const terminal = finalized || ['CANCELED','CANCELLED'].includes(name);
   return {name:name || 'UNKNOWN', terminal, finalized, success:finalized && !!successEvidence && !failureEvidence};
 }
 export function paymentEligible(caseData) {
@@ -67,4 +67,11 @@ export async function auditBundle(state) {
 export function txHash(value) {
   if(!/^0x[0-9a-fA-F]{64}$/.test(value)) throw new Error('Invalid transaction hash.');
   return value;
+}
+
+export function formatMinor(amount,currency,locale='en') {
+  if(!Number.isSafeInteger(amount)||!/^[A-Z]{3}$/.test(currency))throw new Error('Invalid monetary value.');
+  const formatter=new Intl.NumberFormat(locale,{style:'currency',currency});
+  const digits=formatter.resolvedOptions().maximumFractionDigits;
+  return formatter.format(amount/(10**digits));
 }

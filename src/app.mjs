@@ -1,6 +1,6 @@
 import './style.css';
 import contractSource from '../contracts/invoice_match.py?raw';
-import {address,sha256,documentBytes,auditBundle,paymentEligible,EXPLORER,MAX_BYTES} from './core.mjs';
+import {address,sha256,documentBytes,auditBundle,paymentEligible,formatMinor,EXPLORER,MAX_BYTES} from './core.mjs';
 import {connect,readCase,readClient,submit,poll} from './wallet.mjs';
 
 const $=id=>document.getElementById(id);
@@ -64,7 +64,7 @@ async function updateDraft() {
   try {
     const doc=JSON.parse($('invoice').value);
     if(!Number.isSafeInteger(doc.total_minor)||!/^[A-Z]{3}$/.test(doc.currency))throw Error();
-    $('invoice-total').textContent=new Intl.NumberFormat('en',{style:'currency',currency:doc.currency,maximumFractionDigits:2}).format(doc.total_minor/100);
+    $('invoice-total').textContent=formatMinor(doc.total_minor,doc.currency);
   }catch{$('invoice-total').textContent='—';}
 }
 async function samples(over=false) {
@@ -192,7 +192,7 @@ $('example').onclick=guard(()=>samples());
 $('overbilling').onclick=guard(()=>samples(true));
 $('clear').onclick=()=>{keys.forEach(k=>$(k).value='');$('public-consent').checked=false;updateDraft();lockUI();};
 keys.forEach(key=>{
-  $(key).addEventListener('input',()=>{updateDraft().catch(e=>status(e.message,true));});
+  $(key).addEventListener('input',()=>{$('public-consent').checked=false;lockUI();updateDraft().catch(e=>status(e.message,true));});
   $('file-'+key).onchange=guard(async e=>{
     const file=e.target.files[0];if(!file)return;
     if(file.size>MAX_BYTES)throw Error('File exceeds 24,000 bytes.');

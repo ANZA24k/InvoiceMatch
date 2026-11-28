@@ -13,7 +13,7 @@ node scripts/schema.mjs
 
 Commit the generated package-lock.json after the first successful npm install. Thereafter use npm ci for reproducible installs. The initial CI workflow deliberately uses npm install because a verified lockfile could not be generated in the unavailable workspace.
 
-The schema request uses the public Studionet RPC. A schema response proves method extraction only, not successful deployment or model execution.
+The schema request uses the public Studionet RPC. It succeeded in CI run 2; the exact response and provenance are saved under evidence/. A schema response proves method extraction only, not successful deployment or model execution.
 
 ## Deploy with the Studio built-in wallet
 
