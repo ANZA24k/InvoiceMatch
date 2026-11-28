@@ -5,13 +5,13 @@ No deployed contract address or website URL has been verified for this repositor
 ## Local checks
 
 ~~~sh
-npm install
+npm ci
 npm test
 npm run build
 node scripts/schema.mjs
 ~~~
 
-Commit the generated package-lock.json after the first successful npm install. Thereafter use npm ci for reproducible installs. The initial CI workflow deliberately uses npm install because a verified lockfile could not be generated in the unavailable workspace.
+The verified package-lock.json was generated during CI run 3 and is committed. Use npm ci for reproducible dependency resolution.
 
 The schema request uses the public Studionet RPC. It succeeded in CI run 2; the exact response and provenance are saved under evidence/. A schema response proves method extraction only, not successful deployment or model execution.
 
@@ -82,9 +82,9 @@ Read and review evidence/live-verification.json. Exact source bytes, document ha
 
 ## Website
 
-The repository includes Netlify configuration. Connect ANZA24k/InvoiceMatch with production branch main, build command npm install && npm run build, and publish directory dist. No environment secrets are needed.
+The repository includes Netlify and Vercel configuration. Vercel can build directly from the GitHub source when a local execution workspace is unavailable. Connect ANZA24k/InvoiceMatch with production branch main, build command npm ci && npm run build, and publish directory dist. No environment secrets are needed.
 
-The .netlify directory is ignored. Once a lockfile is committed, change the build to npm ci && npm run build. Build output contains a source hash and the public deployment identity.
+The .netlify directory is ignored. Build output contains a source hash and the public deployment identity.
 
 Do not create a site with a placeholder address and call the integration complete. Deploy only the verified configuration and test the published URL.
 

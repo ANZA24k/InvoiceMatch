@@ -9,7 +9,7 @@ InvoiceMatch addresses a practical trust problem in accounts payable: matching t
 | Item | Status |
 | --- | --- |
 | Contract and dashboard source | Implemented in this repository |
-| Adversarial unit tests and CI | 45 tests and production build passed in [CI run 1](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131190418) |
+| Adversarial unit tests and CI | 47 tests, production build and GenVM schema passed in [CI run 3](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131420185) |
 | Real GenVM schema validation | Passed through public Studionet RPC in [CI run 2](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131278711); response saved in evidence/schema.json |
 | Contract deployment | Not yet performed; deployment address is deliberately null |
 | Live validator consensus | Not yet verified |
@@ -45,7 +45,7 @@ A review is provisional until finalization. A challenge resets the effective res
 Prerequisites: Node.js 22+ and Python 3.12+.
 
 ~~~sh
-npm install
+npm ci
 npm test
 npm run build
 npm run dev
