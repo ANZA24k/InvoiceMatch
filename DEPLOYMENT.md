@@ -1,6 +1,6 @@
 # Deployment and live acceptance
 
-No deployed contract address or website URL has been verified for this repository yet. The connected execution/browser environment became unavailable during implementation. Do not replace null configuration with a fabricated address.
+Website: https://invoicematch-one.vercel.app — production dashboard published and HTTP-checked. No deployed contract address has been verified yet. The connected execution/browser environment became unavailable during implementation. Do not replace null configuration with a fabricated address.
 
 ## Local checks
 
@@ -82,7 +82,9 @@ Read and review evidence/live-verification.json. Exact source bytes, document ha
 
 ## Website
 
-The repository includes Netlify and Vercel configuration. Vercel can build directly from the GitHub source when a local execution workspace is unavailable. Connect ANZA24k/InvoiceMatch with production branch main, build command npm ci && npm run build, and publish directory dist. No environment secrets are needed.
+The repository includes Netlify and Vercel configuration. The dashboard is currently published on Vercel from source files matching GitHub commit 5eb445154981f91686e9cc46ada95966775425d6. The build uses Node 22, npm ci and npm run build. Production URL: https://invoicematch-one.vercel.app.
+
+Vercel's GitHub integration could not access the repository. This publication used a direct source upload through the authenticated hosting connector, so future Git pushes do not automatically deploy. Publish the verified updated source again after completing contract deployment. The exact hosting project and deployment IDs are in evidence/website-deployment.json. Connect ANZA24k/InvoiceMatch with production branch main, build command npm ci && npm run build, and publish directory dist. No environment secrets are needed.
 
 The .netlify directory is ignored. Build output contains a source hash and the public deployment identity.
 

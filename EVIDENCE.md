@@ -4,13 +4,15 @@
 
 The original repository was empty. Implementation source, synthetic fixtures, adversarial tests, a CI workflow and deployment instructions have been added.
 
-No contract address, transaction success, validator vote, live website, real wallet connection or video is claimed in this ledger. These require an available execution/browser environment and returned deployment evidence.
+The dashboard is published at https://invoicematch-one.vercel.app. Vercel returned READY and the HTML, JS, CSS, configuration and PO sample returned HTTP 200. Exact deployment details are saved in evidence/website-deployment.json.
+
+No contract address, transaction success, validator vote, real wallet connection or video is claimed. These require an available execution/browser environment and returned deployment evidence.
 
 ## Required evidence before submission
 
 | Evidence | Status |
 | --- | --- |
-| Unit tests and build | 47 tests, production build and GenVM schema passed: [run 3](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131420185), commit 884837dfb03e0f97f8a2405cd0052bc582097871 |
+| Unit tests and build | 47 tests, production build and GenVM schema passed with npm ci: [run 4](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131525560), commit 5eb445154981f91686e9cc46ada95966775425d6 |
 | GenVM schema response | Passed: [run 2](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131278711); exact response and provenance in evidence/schema*.json |
 | Exact deployed source hash | Pending |
 | Deployment finalized under full consensus | Pending |
@@ -20,7 +22,8 @@ No contract address, transaction success, validator vote, live website, real wal
 | Evidence-limited INCONCLUSIVE case | Pending |
 | Challenge, second receipt and finalization | Pending |
 | Real MetaMask or Studio wallet lifecycle | Pending |
-| Published website and mobile QA | Pending |
+| Published website | READY on Vercel; HTTP checks passed; see evidence/website-deployment.json |
+| Interactive browser and mobile QA | Pending |
 | Audit export/event chain verification | Pending |
 
 ## Files to preserve

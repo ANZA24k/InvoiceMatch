@@ -1,0 +1,50 @@
+{
+  "provider": "Vercel",
+  "project_id": "prj_UztFrtwm7M0KgkTLDk5sDYQw1veU",
+  "deployment_id": "dpl_7RwPQ6fa1SG6pXiU6oa7PUc6QHgH",
+  "url": "https://invoicematch-one.vercel.app",
+  "deployment_url": "https://invoicematch-a5ap0pw9w-anza0x.vercel.app",
+  "target": "production",
+  "status": "READY",
+  "source_commit": "5eb445154981f91686e9cc46ada95966775425d6",
+  "framework": "vite",
+  "node_version": "22.x",
+  "build_duration_ms": 12455,
+  "verification_time": "2026-11-28T09:41:14Z",
+  "http_checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/deployment.json",
+      "status": 200,
+      "contract_address": null
+    },
+    {
+      "path": "/examples/po.json",
+      "status": 200
+    },
+    {
+      "path": "/assets/index-DGY8I_jq.js",
+      "status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "characters": 633717
+    },
+    {
+      "path": "/assets/index-B3I9jI9a.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "characters": 11960
+    }
+  ],
+  "dependency_lock_committed": true,
+  "ci_run": "https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131525560",
+  "automated_tests_passed": 47,
+  "genvm_schema_passed": true,
+  "browser_qa_completed": false,
+  "contract_deployed": false,
+  "real_wallet_verified": false,
+  "git_auto_deploy": false,
+  "note": "Source files matching the recorded public GitHub commit were submitted directly to Vercel. Vercel's GitHub integration could not access this repository; automatic deployment on future Git pushes is not configured."
+}

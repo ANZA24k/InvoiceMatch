@@ -22,11 +22,11 @@ Studio's built-in wallet can call the contract within Studio; the dashboard read
 
 ## Evidence fields to complete
 
-- Website: pending verified deployment.
+- Website: https://invoicematch-one.vercel.app — frontend published; contract integration still pending.
 - GitHub: https://github.com/ANZA24k/InvoiceMatch
 - Contract explorer: pending real contract address.
 - Transaction evidence: pending real finalized full-consensus transaction URLs.
-- Tests: link the actual passing GitHub Actions run.
+- Tests: https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131525560 — 47 tests, production build and GenVM schema passed.
 - Walkthrough video: pending; omit if none was produced.
 
 Do not submit the pending fields as evidence. This is a full application and belongs under Projects after live verification.

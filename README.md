@@ -2,6 +2,8 @@
 
 **Purchase order, supplier invoice and delivery reconciliation using GenLayer Intelligent Contracts.**
 
+Dashboard: https://invoicematch-one.vercel.app — published frontend; contract deployment and real wallet verification are still pending.
+
 InvoiceMatch addresses a practical trust problem in accounts payable: matching totals do not prove that a supplier billed the agreed product, or that the delivered item satisfies a substitution or pricing exception. It locks the records before review, requires buyer/supplier/receiver attestations, checks arithmetic deterministically, and uses independently reproduced AI decisions for product semantics.
 
 ## Current verification status
@@ -9,14 +11,15 @@ InvoiceMatch addresses a practical trust problem in accounts payable: matching t
 | Item | Status |
 | --- | --- |
 | Contract and dashboard source | Implemented in this repository |
-| Adversarial unit tests and CI | 47 tests, production build and GenVM schema passed in [CI run 3](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131420185) |
+| Adversarial unit tests and CI | 47 tests, production build and GenVM schema passed with npm ci in [CI run 4](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131525560) |
 | Real GenVM schema validation | Passed through public Studionet RPC in [CI run 2](https://github.com/ANZA24k/InvoiceMatch/actions/runs/46131278711); response saved in evidence/schema.json |
 | Contract deployment | Not yet performed; deployment address is deliberately null |
 | Live validator consensus | Not yet verified |
 | Real MetaMask / Studio wallet test | Not yet performed |
-| Public website deployment | Not yet performed |
+| Website publication | [Dashboard live on Vercel](https://invoicematch-one.vercel.app); HTML, JS, CSS, configuration and sample data returned HTTP 200 |
+| Interactive browser/mobile QA | Pending; browser environment unavailable |
 
-Do not describe this checkout as a deployed or live-verified product until the pending checks in [DEPLOYMENT.md](DEPLOYMENT.md) are complete. This status reflects an unavailable execution/browser environment during implementation, not a successful network test.
+The dashboard is published, but the end-to-end product is not yet live-verified. Complete the pending contract and wallet checks in [DEPLOYMENT.md](DEPLOYMENT.md). This status reflects an unavailable execution/browser environment during implementation, not a successful network test.
 
 ## What the application does
 
