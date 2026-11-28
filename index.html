@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hash-locked purchase order, invoice and delivery reconciliation with GenLayer consensus.">
+<title>InvoiceMatch — Reconciliation workspace</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="36" height="36"><span>InvoiceMatch</span></a>
+  <span class="side-label">WORKSPACE</span>
+  <nav aria-label="Main navigation">
+    <a class="selected" href="#workspace"><span aria-hidden="true">▦</span> Reconciliation</a>
+    <a href="#review"><span aria-hidden="true">▤</span> Evidence & receipts</a>
+    <a href="#network"><span aria-hidden="true">◈</span> Network settings</a>
+    <a href="https://github.com/ANZA24k/InvoiceMatch#readme" target="_blank" rel="noopener"><span aria-hidden="true">◧</span> Documentation</a>
+  </nav>
+  <div class="sidebar-note"><div class="mini-logo">G</div><strong>Consensus before payment</strong><p>Deterministic checks. Independent product review. A traceable decision.</p><span>Powered by GenLayer</span></div>
+  <div class="side-footer">InvoiceMatch v1.0 <span>Studionet</span></div>
+</aside>
+<div class="app">
+<header class="topbar"><div><span class="muted">Workspace</span><span class="slash">/</span>Purchase reconciliation</div><div class="header-actions"><span class="network-badge">Studionet · 61999</span><button id="connect" class="dark">Connect wallet</button></div></header>
+<main id="workspace">
+<div class="page-heading"><div><div class="eyebrow">ACCOUNTS PAYABLE · THREE-WAY MATCHING</div><h1>Make every invoice accountable.</h1><p>Reconcile the order, the invoice and what actually arrived.</p></div><a class="secondary" href="https://studio.genlayer.com/contracts" target="_blank" rel="noopener">Open GenLayer Studio</a></div>
+<div class="notice" id="deployment-status" role="status">No deployed contract is configured. Prepare documents here; on-chain actions require a verified deployment.</div>
+<div class="metrics" aria-label="Reconciliation summary">
+ <div><span>Documents in this case</span><strong id="document-count">0 <small>/ 3</small></strong><p>Purchase order · Invoice · Delivery</p></div>
+ <div><span>Invoice total</span><strong id="invoice-total">—</strong><p>Reported amount · subject to verification</p></div>
+ <div><span>Reconciliation</span><strong id="verdict" class="metric-status">Not reviewed</strong><p id="state-detail">Awaiting a sealed evidence bundle</p></div>
+</div>
+<div class="workspace-grid">
+<section class="panel evidence-panel">
+ <div class="panel-title"><div><h2>Document workspace</h2><p>Lock the evidence before anyone reviews the result.</p></div><span class="pill">SHA-256</span></div>
+ <div class="toolbar"><div class="sample-group"><button id="example" class="secondary">Load sample documents</button><button id="overbilling" class="text-button">Overbilling sample</button></div><button id="clear" class="text-button">Clear draft</button></div>
+ <p class="help">Upload structured JSON or paste below. Samples are synthetic hotel procurement records. PDFs and images must first be transcribed and checked by the parties.</p>
+ <div class="document-grid">
+  <article class="document-card"><div class="doc-header"><span class="doc-icon">PO</span><div><h3>Purchase order</h3><p>Buyer’s agreed terms</p></div></div><label class="file-control">Choose JSON<input id="file-po" type="file" accept=".json,application/json"></label><label for="po" class="sr-only">Purchase order JSON</label><textarea id="po" spellcheck="false" placeholder="Paste purchase order JSON"></textarea><div class="hash-line" id="hash-po">No document loaded</div></article>
+  <article class="document-card"><div class="doc-header"><span class="doc-icon">IN</span><div><h3>Supplier invoice</h3><p>Items and amount billed</p></div></div><label class="file-control">Choose JSON<input id="file-invoice" type="file" accept=".json,application/json"></label><label for="invoice" class="sr-only">Supplier invoice JSON</label><textarea id="invoice" spellcheck="false" placeholder="Paste supplier invoice JSON"></textarea><div class="hash-line" id="hash-invoice">No document loaded</div></article>
+  <article class="document-card"><div class="doc-header"><span class="doc-icon">GR</span><div><h3>Delivery record</h3><p>Receiver’s counted goods</p></div></div><label class="file-control">Choose JSON<input id="file-delivery" type="file" accept=".json,application/json"></label><label for="delivery" class="sr-only">Delivery record JSON</label><textarea id="delivery" spellcheck="false" placeholder="Paste delivery record JSON"></textarea><div class="hash-line" id="hash-delivery">No document loaded</div></article>
+ </div>
+ <div class="privacy-note"><strong>Use redacted records.</strong> Submitted documents, names and notes are public on-chain and visible to validators. A hash proves byte integrity; party attestations establish the agreed evidence source.</div>
+ <div class="case-form"><label>Case ID<input id="case-id" maxlength="64" placeholder="e.g. HOTEL-PO-041"></label><label>Supplier wallet<input id="supplier" placeholder="0x…" autocomplete="off"></label><label>Receiver wallet<input id="receiver" placeholder="0x…" autocomplete="off"></label><label>Challenge window<select id="window"><option value="3600">1 hour</option><option value="86400" selected>24 hours</option><option value="604800">7 days</option><option value="60">1 minute · testing</option></select></label></div>
+ <label class="consent"><input type="checkbox" id="public-consent">I have checked these records and consent to publishing their contents on Studionet.</label>
+ <div class="panel-bottom"><span>Buyer, supplier and receiver must use three distinct wallets.</span><button id="create" class="primary" disabled>Create & lock case</button></div>
+</section>
+<aside class="right-column">
+ <section class="panel decision-panel"><div class="panel-title"><h2>Decision gate</h2><span class="pill neutral" id="gate-badge">HOLD</span></div><div class="gate-symbol" id="gate-symbol" aria-hidden="true">◇</div><h3 id="gate-title">Evidence first.</h3><p id="gate-description">Payment eligibility requires all three attestations, a matched review and a closed challenge window.</p><ol class="steps"><li id="step-create"><span>1</span><div><strong>Lock documents</strong><small>Immutable evidence and parties</small></div></li><li id="step-attest"><span>2</span><div><strong>Confirm the source</strong><small>Buyer, supplier and receiver attest</small></div></li><li id="step-review"><span>3</span><div><strong>Reconcile with consensus</strong><small>Arithmetic and semantic checks</small></div></li><li id="step-finalize"><span>4</span><div><strong>Close the review window</strong><small>Resolve challenges and finalize</small></div></li></ol></section>
+ <section class="panel compact"><h2>Your wallet</h2><p id="wallet-state">Read-only. No wallet connected.</p><p class="help">Studio’s built-in wallet stays in Studio. It cannot sign from this dashboard. Use Studio to call the same contract, then refresh the case here.</p><a class="inline-link" href="https://studio.genlayer.com/run-debug" target="_blank" rel="noopener">Use built-in Studio wallet</a></section>
+</aside>
+</div>
+<section class="panel review-section" id="review">
+ <div class="panel-title"><div><h2>Evidence & reconciliation receipts</h2><p>Load a case from finalized contract state to verify its document and receipt hashes.</p></div><button id="export" class="secondary" disabled>Export audit JSON</button></div>
+ <div class="lookup"><label>Existing case ID<input id="lookup-id" placeholder="Enter a case ID"></label><button id="load" class="secondary" disabled>Load case</button><button id="resume" class="text-button">Resume transaction check</button></div>
+ <div id="case-summary" class="case-summary"><p class="muted">No on-chain case loaded.</p></div>
+ <div id="case-actions" class="case-actions" hidden><button id="attest" class="secondary" disabled>Attest to locked bundle</button><button id="reconcile" class="primary" disabled>Run reconciliation</button><button id="finalize" class="secondary" disabled>Finalize case</button><label>Challenge reason<input id="reason" maxlength="1200" placeholder="Explain a disagreement using the locked evidence"></label><button id="challenge" class="secondary" disabled>Challenge result</button></div>
+ <div class="receipt-table"><table><thead><tr><th>Round</th><th>Outcome</th><th>Deterministic findings</th><th>Receipt hash</th></tr></thead><tbody id="receipt-rows"><tr><td colspan="4">Receipts will appear after an on-chain review.</td></tr></tbody></table></div>
+ <div id="semantic-results"></div>
+ <details><summary>Locked on-chain documents</summary><pre id="locked-documents">No case loaded.</pre></details>
+</section>
+<section class="panel" id="network"><div class="panel-title"><div><h2>Network & contract</h2><p>GenLayer Studionet. Each transaction uses full consensus.</p></div><a class="inline-link" href="https://github.com/ANZA24k/InvoiceMatch/tree/main/contracts" target="_blank" rel="noopener">Review contract source</a></div><div class="network-form"><label>Deployed InvoiceMatch contract<input id="contract-address" placeholder="0x…"></label><button id="verify" class="secondary">Verify & use contract</button></div><p class="help" id="source-state">Writes stay disabled until the deployed source matches this application’s contract source.</p><div id="contract-link"></div></section>
+<section class="panel activity"><h2>Transaction activity</h2><p id="activity-status" role="status" aria-live="polite">Ready. No transactions submitted.</p><div id="transaction-link"></div><pre id="transaction-result"></pre></section>
+<footer><span>InvoiceMatch · Evidence-backed purchase reconciliation</span><span>No funds are transferred. Eligibility is an advisory contract result.</span></footer>
+</main></div>
+<script type="module" src="/src/app.mjs"></script>
+</body></html>

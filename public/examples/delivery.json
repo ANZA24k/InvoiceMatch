@@ -1,0 +1,14 @@
+{
+  "id": "GRN-2026-091",
+  "po_id": "PO-2026-041",
+  "buyer_ref": "Harbor House Hotel",
+  "supplier_ref": "Ceylon Linen Supply",
+  "notes": "Received and counted all 40 towels. Labels confirm 100% cotton and 500 GSM.",
+  "lines": [
+    {
+      "po_line_id": "TOWEL-01",
+      "description": "White bath towel 70 x 140 centimetres, 100 percent cotton, 500 GSM, each",
+      "quantity": 40
+    }
+  ]
+}

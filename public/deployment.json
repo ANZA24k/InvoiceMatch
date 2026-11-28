@@ -1,0 +1,8 @@
+{
+  "network": "studionet",
+  "chain_id": 61999,
+  "address": null,
+  "deploy_transaction": null,
+  "verified_at": null,
+  "status": "UNDEPLOYED"
+}

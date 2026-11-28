@@ -1,0 +1,17 @@
+{
+  "id": "PO-2026-041",
+  "buyer_ref": "Harbor House Hotel",
+  "supplier_ref": "Ceylon Linen Supply",
+  "currency": "LKR",
+  "terms": "Supply the specified white cotton bath towels. No product substitutions. Prices exclude tax.",
+  "lines": [
+    {
+      "id": "TOWEL-01",
+      "description": "White 100% cotton bath towel, 70 x 140 cm, 500 GSM, single towel",
+      "quantity": 40,
+      "unit_price_minor": 250000,
+      "tax_bps": 1800,
+      "exception": null
+    }
+  ]
+}
